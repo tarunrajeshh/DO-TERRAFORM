@@ -26,3 +26,14 @@ resource "docker_container" "nginx_server" {
     external = 8000
   }
 }
+
+// 1. Run terraform init.
+
+// 2. Run terraform apply and type yes.
+//    Open http://localhost:8000.
+
+// 3. Change external port from 8000 to 8070.
+//    Run terraform apply and type yes.
+//    Open http://localhost:8070.
+
+// 4. Run terraform destroy and type yes.
