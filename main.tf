@@ -1,3 +1,6 @@
+// Create a folder named Terraform-Experiment and open it in VS Code.
+// Create a file named main.tf and add the following configuration.
+
 terraform {
   required_providers {
     docker = {
@@ -11,12 +14,10 @@ provider "docker" {
   host = "npipe:////./pipe/docker_engine"
 }
 
-# Download Nginx Docker Image
 resource "docker_image" "nginx" {
   name = "nginx:latest"
 }
 
-# Create Nginx Container
 resource "docker_container" "nginx_server" {
   name  = "nginx-server"
   image = docker_image.nginx.image_id
@@ -27,13 +28,16 @@ resource "docker_container" "nginx_server" {
   }
 }
 
-// 1. Run terraform init.
+// Open the VS Code terminal and run: terraform init
 
-// 2. Run terraform apply and type yes.
-//    Open http://localhost:8000.
+// Run: terraform apply
+// Type: yes
+// Open http://localhost:8000 in a browser.
 
-// 3. Change external port from 8000 to 8070.
-//    Run terraform apply and type yes.
-//    Open http://localhost:8070.
+// Change external = 8000 to external = 8070 in main.tf.
+// Run: terraform apply
+// Type: yes
+// Open http://localhost:8070 in a browser.
 
-// 4. Run terraform destroy and type yes.
+// Run: terraform destroy
+// Type: yes
