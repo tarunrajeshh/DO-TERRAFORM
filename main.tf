@@ -1,4 +1,4 @@
-// Create a folder named Terraform-Experiment and open it in VS Code.
+// Create a folder named Terraform-Experiment and open it in VS Code along with DockerDesktop.
 // Create a file named main.tf and add the following configuration.
 
 terraform {
